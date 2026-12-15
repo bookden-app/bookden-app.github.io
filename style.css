@@ -1,0 +1,42 @@
+/* 配色和书窝 App 一致（Shared/Theme.swift 的 G 暖灰） */
+:root {
+  color-scheme: light dark;
+  --bg: #ECEAE6;
+  --card: #F8F7F4;
+  --text: #1F1E1C;
+  --muted: #6A655F;
+  --accent: #9A4E40;
+  --line: #D6D2CC;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1B1A19;
+    --card: #262422;
+    --text: #EEEBE6;
+    --muted: #A6A098;
+    --accent: #D88A78;
+    --line: #3A3734;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.75 -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 680px; margin: 0 auto; padding: 40px 16px 64px; }
+header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+header img { width: 56px; height: 56px; border-radius: 13px; }
+h1 { font-size: 26px; margin: 0; line-height: 1.3; }
+header p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+section { background: var(--card); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
+h2 { font-size: 17px; margin: 0 0 6px; }
+p, li { color: var(--muted); margin: 0; }
+p + p, ul + p, p + ul { margin-top: 8px; }
+li + li { margin-top: 4px; }
+ul { margin: 0; padding-left: 1.2em; }
+a { color: var(--accent); text-decoration: none; }
+code { font: 12px/1.6 ui-monospace, Menlo, monospace; word-break: break-all; }
+nav { margin-top: 24px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.foot { margin-top: 12px; font-size: 13px; }

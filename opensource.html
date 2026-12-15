@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>书窝 · 开源许可</title>
+<meta name="description" content="书窝用到的开源软件 FFmpeg 的许可、源码下载和编译方法。">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="书窝图标">
+    <div>
+      <h1>开源许可</h1>
+      <p>书窝用到的开源软件</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>FFmpeg 9.1</h2>
+    <p>书窝用 FFmpeg 把 MKV、FLV、AVI、OGG 这些苹果放不了的视频和音频转成 MP4、M4A。用到的库是 libavcodec、libavformat、libavutil 和 libswresample，按 <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">GNU 宽通用公共许可证 2.1 版（LGPLv2.1）</a>或更高版本使用。</p>
+    <p>FFmpeg 的源码没有任何改动；编译时没有打开 GPL 和非自由组件（没有用 --enable-gpl、--enable-nonfree）。这些库以独立的动态库（framework）放在书窝里。FFmpeg 的版权属于它的各位作者，不归书窝的开发者所有。</p>
+  </section>
+
+  <section id="source">
+    <h2>源码下载</h2>
+    <ul>
+      <li><a href="ffmpeg/ffmpeg-9.1.tar.xz">ffmpeg-9.1.tar.xz</a>（约 12 MB）：书窝用到的 FFmpeg 源码，就是 FFmpeg 官方发布的原包。<br>SHA-256：<code>1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433</code></li>
+      <li><a href="ffmpeg/ffmpeg-9.1.tar.xz.asc">ffmpeg-9.1.tar.xz.asc</a>：FFmpeg 官方的签名，可以用来核对源码包。</li>
+      <li><a href="ffmpeg/BUILD.txt">BUILD.txt</a>：编译说明和全部 configure 参数。</li>
+      <li><a href="ffmpeg/build-ffmpeg.sh">build-ffmpeg.sh</a>：书窝编译 FFmpeg 用的脚本，包括交叉编译的参数和打包成 framework 的步骤。</li>
+      <li><a href="ffmpeg/COPYING.LGPLv2.1">COPYING.LGPLv2.1</a>：LGPLv2.1 许可全文。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>换上你自己编译的 FFmpeg</h2>
+    <p>按上面的参数编译 FFmpeg（9.1 或与它兼容的版本），得到 libavcodec、libavformat、libavutil、libswresample 四个 framework，替换书窝 App 包里 Frameworks 文件夹中的同名文件，再用你自己的开发者证书重新签名，就可以安装到你的设备上。</p>
+  </section>
+
+  <nav><a href="index.html">技术支持</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="opensource.html">开源许可</a></nav>
+  <p class="foot">书窝使用了 <a href="https://ffmpeg.org">FFmpeg</a> 的代码，按 <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">LGPLv2.1</a> 许可使用，源码可以<a href="opensource.html#source">在这里下载</a>。</p>
+</main>
+</body>
+</html>
