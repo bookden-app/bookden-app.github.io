@@ -38,5 +38,6 @@ li + li { margin-top: 4px; }
 ul { margin: 0; padding-left: 1.2em; }
 a { color: var(--accent); text-decoration: none; }
 code { font: 12px/1.6 ui-monospace, Menlo, monospace; word-break: break-all; }
+code.nowrap { white-space: nowrap; word-break: normal; }
 nav { margin-top: 24px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .foot { margin-top: 12px; font-size: 13px; }
