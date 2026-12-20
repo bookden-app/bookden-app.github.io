@@ -41,3 +41,6 @@ code { font: 12px/1.6 ui-monospace, Menlo, monospace; word-break: break-all; }
 code.nowrap { white-space: nowrap; word-break: normal; }
 nav { margin-top: 24px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .foot { margin-top: 12px; font-size: 13px; }
+/* 安卓版的隐私政策和协议：一页三种语言 */
+nav.langs { margin: 0 0 24px; }
+main > div[lang] + div[lang] { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
