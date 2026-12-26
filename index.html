@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>书窝 · 技术支持</title>
-<meta name="description" content="书窝（Bookden）是一款本地阅读器：TXT、EPUB、PDF、视频、音频和 Office 文档都能放进来读、看、听。">
+<title>书窝 · 技术支持 · Bookden Support</title>
+<meta name="description" content="书窝（Bookden）是一款本地阅读器：TXT、EPUB、PDF、视频、音频和 Office 文档都能放进来读、看、听。Bookden is a reader for the books, PDFs, videos and audio on your own phone.">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 </head>
 <body>
 <main>
+  <nav class="langs"><a href="#zh-Hans">简体中文</a><a href="#zh-Hant">繁體中文</a><a href="#en">English</a></nav>
+
+  <!-- ===== 简体中文 ===== -->
+  <div id="zh-Hans" lang="zh-CN">
   <header>
     <img src="icon.png" alt="书窝图标">
     <div>
@@ -80,6 +84,11 @@
   </section>
 
   <section>
+    <h2>界面可以换语言吗？</h2>
+    <p>可以，有简体中文、繁體中文和 English 三种，平时跟着 iPhone 的语言走。想单独给书窝换，点书窝“设置”里的“语言”，会打开系统设置里书窝那一页，在那里选。</p>
+  </section>
+
+  <section>
     <h2>安卓版</h2>
     <p>书窝安卓版通过 Google Play 发布，界面有简体中文、繁體中文和 English。会员由 Google Play 购买和管理，在 Play 商店的「付款和订阅 › 订阅」里取消。安卓版的条款另写在<a href="android/privacy.html">隐私政策（安卓版）</a>和<a href="android/terms.html">用户协议（安卓版）</a>。</p>
   </section>
@@ -89,8 +98,187 @@
     <p>遇到问题或有建议，请发邮件到 <a href="mailto:bookden.app@gmail.com">bookden.app@gmail.com</a>。来信时写上手机型号和 iOS 版本，最好附一张截图，能更快找到原因。</p>
   </section>
 
-  <nav><a href="index.html">技术支持</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="opensource.html">开源许可</a></nav>
+  <nav><a href="index.html#zh-Hans">技术支持</a><a href="privacy.html#zh-Hans">隐私政策</a><a href="terms.html#zh-Hans">用户协议</a><a href="opensource.html#zh-Hans">开源许可</a></nav>
   <p class="foot">书窝使用了 <a href="https://ffmpeg.org">FFmpeg</a> 的代码，按 <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">LGPLv2.1</a> 许可使用，源码可以<a href="opensource.html#source">在这里下载</a>。</p>
+  </div>
+
+  <!-- ===== 繁體中文 ===== -->
+  <div id="zh-Hant" lang="zh-TW">
+  <header>
+    <img src="icon.png" alt="書窩圖示">
+    <div>
+      <h1>書窩</h1>
+      <p>Bookden · 安靜、清爽的本機閱讀器</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>書窩是什麼</h2>
+    <p>書窩用來讀、看、聽你自己手機裡的檔案：TXT 和 EPUB 電子書、PDF，還有影片、音訊和 Office 文件。不用註冊，沒有廣告，不收集任何資料，所有東西都只儲存在你的手機上。第一次打開時，書架上有一本《書窩使用說明》，裡面介紹了各項操作。</p>
+  </section>
+
+  <section>
+    <h2>怎麼把檔案匯入書窩？</h2>
+    <p>點書架右上角的「⊕」，從「檔案」App 裡選擇；或者在其他 App 裡（例如「檔案」、瀏覽器、雲端硬碟）選取檔案，點「分享」，再選「書窩」。兩種方法都可以一次匯入很多個；有好幾個空間時，分享時還可以選放進哪個空間。</p>
+  </section>
+
+  <section>
+    <h2>支援哪些格式？</h2>
+    <ul>
+      <li>TXT：自動辨識 UTF-8、GBK、Big5 等編碼，自動分章。</li>
+      <li>EPUB：保留插圖和多層目錄。</li>
+      <li>PDF：記得讀到第幾頁，可以看目錄、搜尋文字，夜裡能把白底反成黑底。</li>
+      <li>影片：MP4、MOV、M4V，以及 MKV、AVI、FLV、TS、WebM 等；SRT、ASS、VTT 字幕跟影片一起匯入會自動配上。</li>
+      <li>音訊：MP3、M4A、FLAC、WAV，以及 OGG、WMA、APE、WavPack 等。</li>
+      <li>Word、Excel、PPT、Pages、Numbers、Keynote 和圖片：用系統預覽打開。</li>
+      <li>ZIP 壓縮檔：自動解壓縮，匯入裡面能打開的檔案。</li>
+    </ul>
+    <p>打開 PDF、影片、音訊和 Office 檔案需要會員；不是會員也可以匯入，點開時選「用其他 App 打開」。</p>
+  </section>
+
+  <section>
+    <h2>MKV 這些格式為什麼要「轉換」？會上傳嗎？</h2>
+    <p>Apple 的播放器播不了 MKV、FLV、AVI 等格式，書窩匯入後會在手機上把它們轉成 MP4（音訊轉成 M4A）。畫面不重新壓縮，一般一兩分鐘就好。整個過程都在你的手機上完成，不上傳任何東西，也不需要會員。</p>
+    <p>畫面是 RMVB、WMV、VP9、MPEG-2 或 10 位元 H.264 編碼的影片，轉了也播不了，可以用其他 App 打開。</p>
+  </section>
+
+  <section>
+    <h2>什麼是空間？</h2>
+    <p>空間是徹底分開的幾個書架，例如「學習」和「閒書」，進了哪個空間就只看到哪個空間的書。空間可以上鎖，用 Face ID 或手機密碼打開，書窩不另設密碼。免費可以有兩個空間，會員不限。</p>
+  </section>
+
+  <section>
+    <h2>會員包括什麼？</h2>
+    <p>免費版可以完整地讀書。會員還能用：聽書、自動翻頁、全書庫正文搜尋、匯出劃線和筆記、宋體等更多字體、打開 PDF 和影片這些檔案、不限個數的空間。會員分三種：終身會員一次購買、永久使用；年費會員按年自動續費，第一次開通可以免費試用 7 天；月費會員按月自動續費。</p>
+  </section>
+
+  <section>
+    <h2>換了手機，會員怎麼找回？</h2>
+    <p>用同一個 Apple 帳號登入，打開書窩「設定」裡的會員頁，點「恢復購買」。</p>
+  </section>
+
+  <section>
+    <h2>怎麼取消年費、月費會員的自動續費？</h2>
+    <p>打開 iPhone 的「設定」，點最上面你的 Apple 帳號，進入「訂閱項目」，選擇書窩，點「取消訂閱」。請在目前週期結束至少 24 小時前取消。</p>
+  </section>
+
+  <section>
+    <h2>怎麼申請退款？</h2>
+    <p>書窩的購買由 Apple 處理，可以在 <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> 向 Apple 申請。</p>
+  </section>
+
+  <section>
+    <h2>我的書和筆記儲存在哪裡？</h2>
+    <p>只儲存在你的手機上。刪除書窩會同時刪除書庫，所以原始檔案最好另外留一份。開啟 iPhone 的 iCloud 雲端備份後，這些內容會隨系統備份一起儲存。</p>
+  </section>
+
+  <section>
+    <h2>介面可以換語言嗎？</h2>
+    <p>可以，有繁體中文、简体中文和 English 三種，平時跟著 iPhone 的語言走。想單獨給書窩換，點書窩「設定」裡的「語言」，會打開系統設定裡書窩那一頁，在那裡選。</p>
+  </section>
+
+  <section>
+    <h2>Android 版</h2>
+    <p>書窩 Android 版透過 Google Play 發布，介面也是這三種語言。會員由 Google Play 販售和管理，在 Play 商店的「付款和訂閱 › 訂閱」裡取消。Android 版的條款另寫在<a href="android/privacy.html#zh-Hant">隱私權政策（Android 版）</a>和<a href="android/terms.html#zh-Hant">使用條款（Android 版）</a>。</p>
+  </section>
+
+  <section>
+    <h2>聯絡我們</h2>
+    <p>遇到問題或有建議，請寫信到 <a href="mailto:bookden.app@gmail.com">bookden.app@gmail.com</a>。來信時寫上手機型號和 iOS 版本，最好附一張截圖，能更快找到原因。</p>
+  </section>
+
+  <nav><a href="index.html#zh-Hant">技術支援</a><a href="privacy.html#zh-Hant">隱私權政策</a><a href="terms.html#zh-Hant">使用條款</a><a href="opensource.html#zh-Hant">開放原始碼授權</a></nav>
+  <p class="foot">書窩使用了 <a href="https://ffmpeg.org">FFmpeg</a> 的程式碼，依 <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">LGPLv2.1</a> 授權使用，原始碼可以<a href="opensource.html#source-zh-Hant">在這裡下載</a>。</p>
+  </div>
+
+  <!-- ===== English ===== -->
+  <div id="en" lang="en">
+  <header>
+    <img src="icon.png" alt="Bookden icon">
+    <div>
+      <h1>Bookden</h1>
+      <p>A quiet, clean reader for your own files</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>What is Bookden?</h2>
+    <p>Bookden (书窝) is for reading, watching and listening to the files on your own phone: TXT and EPUB books, PDFs, videos, audio and Office documents. There is no sign-up, there are no ads, and no data is collected. Everything stays on your phone. The first time you open it, a book called Bookden Guide is waiting on the shelf and explains how everything works.</p>
+  </section>
+
+  <section>
+    <h2>How do I import files?</h2>
+    <p>Tap ⊕ at the top right of the shelf and choose from the Files app. Or select a file in another app, such as Files, a browser or a cloud drive, tap Share, and choose Bookden. Both ways take many files at once. If you have several spaces, you can choose one when you share.</p>
+  </section>
+
+  <section>
+    <h2>Which formats can Bookden open?</h2>
+    <ul>
+      <li>TXT: the encoding (UTF-8, GBK, Big5 and others) is detected automatically, and the text is split into chapters.</li>
+      <li>EPUB: pictures and multi-level contents are kept.</li>
+      <li>PDF: Bookden remembers your page. You can browse the contents, search the text, and turn white pages black at night.</li>
+      <li>Video: MP4, MOV and M4V, plus MKV, AVI, FLV, TS, WebM and others. SRT, ASS and VTT subtitles imported together with a video are matched to it automatically.</li>
+      <li>Audio: MP3, M4A, FLAC and WAV, plus OGG, WMA, APE, WavPack and others.</li>
+      <li>Word, Excel, PowerPoint, Pages, Numbers, Keynote and pictures: opened in the system preview.</li>
+      <li>ZIP files: unpacked automatically, and the files inside that Bookden can open are imported.</li>
+    </ul>
+    <p>Opening PDF, video, audio and Office files takes a membership. Without one you can still import them, and choose “Open in another app” when you tap them.</p>
+  </section>
+
+  <section>
+    <h2>Why are MKV and similar files “converted”? Are they uploaded?</h2>
+    <p>iPhone can’t play MKV, FLV, AVI and some other formats, so Bookden converts them to MP4 on your phone after you import them (audio becomes M4A). The picture isn’t recompressed, so it usually takes a minute or two. It all happens on your phone, nothing is uploaded, and you don’t need a membership.</p>
+    <p>Videos encoded as RMVB, WMV, VP9, MPEG-2 or 10-bit H.264 won’t play even after converting. You can open them in another app.</p>
+  </section>
+
+  <section>
+    <h2>What are spaces?</h2>
+    <p>Spaces are completely separate shelves, for example one for study and one for leisure. In a space you see only what is in it. You can lock a space and open it with Face ID or your iPhone passcode; Bookden has no password of its own. Two spaces are free, and members get unlimited spaces.</p>
+  </section>
+
+  <section>
+    <h2>What does membership include?</h2>
+    <p>Reading books is free, with nothing held back. Members also get listening, auto-scroll, searching the text of all books, exporting highlights and notes, more fonts for Chinese text, opening PDFs, videos and other files, and unlimited spaces. There are three kinds. Lifetime is one payment and never renews. Yearly renews every year, with a 7-day free trial the first time you subscribe. Monthly renews every month.</p>
+  </section>
+
+  <section>
+    <h2>I have a new phone. How do I get my membership back?</h2>
+    <p>Sign in with the same Apple Account, open the membership page in Bookden’s Settings, and tap Restore Purchases.</p>
+  </section>
+
+  <section>
+    <h2>How do I stop a yearly or monthly membership from renewing?</h2>
+    <p>Open Settings on your iPhone, tap your Apple Account at the top, go to Subscriptions, choose Bookden, and tap Cancel Subscription. Please cancel at least 24 hours before the current period ends.</p>
+  </section>
+
+  <section>
+    <h2>How do I get a refund?</h2>
+    <p>Purchases are handled by Apple. You can ask Apple for a refund at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+  </section>
+
+  <section>
+    <h2>Where are my books and notes kept?</h2>
+    <p>Only on your phone. Deleting Bookden deletes your library too, so please keep your own copy of the original files. If you turn on iCloud Backup on your iPhone, they are saved as part of the system backup.</p>
+  </section>
+
+  <section>
+    <h2>Can I change the language?</h2>
+    <p>Yes. The interface comes in English, Simplified Chinese and Traditional Chinese, and follows the language of your iPhone. To choose a different one just for Bookden, tap Language in Bookden’s Settings. That opens Bookden’s page in the system settings, where you can choose.</p>
+  </section>
+
+  <section>
+    <h2>Bookden for Android</h2>
+    <p>Bookden for Android is distributed through Google Play and comes in the same three languages. Its membership is sold and managed by Google Play; to cancel, go to Payments &amp; subscriptions › Subscriptions in the Play Store. The Android version has its own <a href="android/privacy.html#en">Privacy Policy</a> and <a href="android/terms.html#en">Terms of Use</a>.</p>
+  </section>
+
+  <section>
+    <h2>Contact us</h2>
+    <p>If you run into a problem or have a suggestion, email <a href="mailto:bookden.app@gmail.com">bookden.app@gmail.com</a>. Please include your iPhone model and iOS version, and a screenshot if you can. It helps us find the cause faster.</p>
+  </section>
+
+  <nav><a href="index.html#en">Support</a><a href="privacy.html#en">Privacy Policy</a><a href="terms.html#en">Terms of Use</a><a href="opensource.html#en">Open source</a></nav>
+  <p class="foot">Bookden uses code of <a href="https://ffmpeg.org">FFmpeg</a> licensed under the <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">LGPLv2.1</a>. Its source can be <a href="opensource.html#source-en">downloaded here</a>.</p>
+  </div>
 </main>
 </body>
 </html>

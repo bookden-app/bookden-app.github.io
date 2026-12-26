@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>书窝 · 开源许可</title>
-<meta name="description" content="书窝用到的开源软件 FFmpeg 的许可、源码下载和编译方法。">
+<title>书窝 · 开源许可 · Open-source software in Bookden</title>
+<meta name="description" content="书窝用到的开源软件 FFmpeg 和 Whisper 的许可，FFmpeg 的源码下载和编译方法。Licenses of the open-source software in Bookden, with the FFmpeg source code and build instructions.">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 </head>
 <body>
 <main>
+  <nav class="langs"><a href="#zh-Hans">简体中文</a><a href="#zh-Hant">繁體中文</a><a href="#en">English</a></nav>
+
+  <!-- ===== 简体中文 ===== -->
+  <div id="zh-Hans" lang="zh-CN">
   <header>
     <img src="icon.png" alt="书窝图标">
     <div>
@@ -21,8 +25,8 @@
 
   <section>
     <h2>FFmpeg 9.1</h2>
-    <p>书窝用 FFmpeg 把 MKV、FLV、AVI、OGG 这些苹果放不了的视频和音频转成 MP4、M4A。用到的库是 libavcodec、libavformat、libavutil 和 libswresample，按 <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">GNU 宽通用公共许可证 2.1 版（LGPLv2.1）</a>或更高版本使用。</p>
-    <p>FFmpeg 的源码没有任何改动；编译时没有打开 GPL 和非自由组件（没有用 <code class="nowrap">--enable-gpl</code>、<code class="nowrap">--enable-nonfree</code>）。这些库以独立的动态库（framework）放在书窝里。FFmpeg 的版权属于它的各位作者，不归书窝的开发者所有。</p>
+    <p>书窝用 FFmpeg 把手机自己放不了的视频和音频转成 MP4、M4A：iPhone 上是 MKV、FLV、AVI、OGG 这些，安卓上是 DTS、WMA、APE 这些。用到的库是 libavcodec、libavformat、libavutil 和 libswresample，按 <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">GNU 宽通用公共许可证 2.1 版（LGPLv2.1）</a>或更高版本使用。</p>
+    <p>FFmpeg 的源码没有任何改动；编译时没有打开 GPL 和非自由组件（没有用 <code class="nowrap">--enable-gpl</code>、<code class="nowrap">--enable-nonfree</code>）。这些库以独立的动态库放在书窝里（iPhone 上是 framework，安卓上是 .so 文件）。FFmpeg 的版权属于它的各位作者，不归书窝的开发者所有。</p>
   </section>
 
   <section id="source">
@@ -30,19 +34,116 @@
     <ul>
       <li><a href="ffmpeg/ffmpeg-9.1.tar.xz">ffmpeg-9.1.tar.xz</a>（约 12 MB）：书窝用到的 FFmpeg 源码，就是 FFmpeg 官方发布的原包。<br>SHA-256：<code>1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433</code></li>
       <li><a href="ffmpeg/ffmpeg-9.1.tar.xz.asc">ffmpeg-9.1.tar.xz.asc</a>：FFmpeg 官方的签名，可以用来核对源码包。</li>
-      <li><a href="ffmpeg/BUILD.txt">BUILD.txt</a>：编译说明和全部 configure 参数。</li>
-      <li><a href="ffmpeg/build-ffmpeg.sh">build-ffmpeg.sh</a>：书窝编译 FFmpeg 用的脚本，包括交叉编译的参数和打包成 framework 的步骤。</li>
+      <li><a href="ffmpeg/BUILD.txt">BUILD.txt</a>：iPhone 版的编译说明和全部 configure 参数。</li>
+      <li><a href="ffmpeg/build-ffmpeg.sh">build-ffmpeg.sh</a>：iPhone 版编译 FFmpeg 用的脚本，包括交叉编译的参数和打包成 framework 的步骤。</li>
+      <li><a href="ffmpeg/BUILD-android.txt">BUILD-android.txt</a>：安卓版的编译说明和 configure 参数。</li>
+      <li><a href="ffmpeg/build-ffmpeg-android.sh">build-ffmpeg-android.sh</a>：安卓版编译 FFmpeg 用的脚本，包括三种处理器各自的参数。</li>
       <li><a href="ffmpeg/COPYING.LGPLv2.1">COPYING.LGPLv2.1</a>：LGPLv2.1 许可全文。</li>
     </ul>
   </section>
 
   <section>
     <h2>换上你自己编译的 FFmpeg</h2>
-    <p>按上面的参数编译 FFmpeg（9.1 或与它兼容的版本），得到 libavcodec、libavformat、libavutil、libswresample 四个 framework，替换书窝 App 包里 Frameworks 文件夹中的同名文件，再用你自己的开发者证书重新签名，就可以安装到你的设备上。</p>
+    <p>iPhone：按上面的参数编译 FFmpeg（9.1 或与它兼容的版本），得到 libavcodec、libavformat、libavutil、libswresample 四个 framework，替换书窝 App 包里 Frameworks 文件夹中的同名文件，再用你自己的开发者证书重新签名，就可以安装到你的设备上。</p>
+    <p>安卓：用安卓的参数编译，得到 libavcodec.so、libavformat.so、libavutil.so、libswresample.so 四个文件，替换书窝安装包（APK）里 lib 文件夹中你手机那种处理器下的同名文件，对齐以后用你自己的密钥重新签名，先卸载原来的书窝，再装到手机上。</p>
   </section>
 
-  <nav><a href="index.html">技术支持</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="opensource.html">开源许可</a></nav>
+  <section>
+    <h2>Whisper（安卓版）</h2>
+    <p>安卓版用 <a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> 1.9.6 把音频里说的话转成文字，识别模型是 OpenAI 的 <a href="https://github.com/openai/whisper">Whisper</a> small。两样都按 MIT 许可使用，许可全文在 App 的「设置 › 开源软件许可」里。whisper.cpp 的源码改了一点：先听有没有人说话，没人说话的地方跳过。</p>
+  </section>
+
+  <nav><a href="index.html#zh-Hans">技术支持</a><a href="privacy.html#zh-Hans">隐私政策</a><a href="terms.html#zh-Hans">用户协议</a><a href="opensource.html#zh-Hans">开源许可</a></nav>
   <p class="foot">书窝使用了 <a href="https://ffmpeg.org">FFmpeg</a> 的代码，按 <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">LGPLv2.1</a> 许可使用，源码可以<a href="opensource.html#source">在这里下载</a>。</p>
+  </div>
+
+  <!-- ===== 繁體中文 ===== -->
+  <div id="zh-Hant" lang="zh-TW">
+  <header>
+    <img src="icon.png" alt="書窩圖示">
+    <div>
+      <h1>開放原始碼授權</h1>
+      <p>書窩用到的開放原始碼軟體</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>FFmpeg 9.1</h2>
+    <p>書窩用 FFmpeg 把手機自己播不了的影片和音訊轉成 MP4、M4A：iPhone 上是 MKV、FLV、AVI、OGG 這些，Android 上是 DTS、WMA、APE 這些。用到的函式庫是 libavcodec、libavformat、libavutil 和 libswresample，依 <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">GNU 較寬鬆公共授權條款 2.1 版（LGPLv2.1）</a>或更新版本使用。</p>
+    <p>FFmpeg 的原始碼沒有任何改動；編譯時沒有開啟 GPL 和非自由元件（沒有用 <code class="nowrap">--enable-gpl</code>、<code class="nowrap">--enable-nonfree</code>）。這些函式庫以獨立的動態函式庫放在書窩裡（iPhone 上是 framework，Android 上是 .so 檔案）。FFmpeg 的著作權屬於它的各位作者，不歸書窩的開發者所有。</p>
+  </section>
+
+  <section id="source-zh-Hant">
+    <h2>原始碼下載</h2>
+    <ul>
+      <li><a href="ffmpeg/ffmpeg-9.1.tar.xz">ffmpeg-9.1.tar.xz</a>（約 12 MB）：書窩用到的 FFmpeg 原始碼，就是 FFmpeg 官方發布的原始檔。<br>SHA-256：<code>1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433</code></li>
+      <li><a href="ffmpeg/ffmpeg-9.1.tar.xz.asc">ffmpeg-9.1.tar.xz.asc</a>：FFmpeg 官方的簽章，可以用來核對原始碼檔案。</li>
+      <li><a href="ffmpeg/BUILD.txt">BUILD.txt</a>：iPhone 版的編譯說明和全部 configure 參數。</li>
+      <li><a href="ffmpeg/build-ffmpeg.sh">build-ffmpeg.sh</a>：iPhone 版編譯 FFmpeg 用的指令稿，包括交叉編譯的參數和打包成 framework 的步驟。</li>
+      <li><a href="ffmpeg/BUILD-android.txt">BUILD-android.txt</a>：Android 版的編譯說明和 configure 參數。</li>
+      <li><a href="ffmpeg/build-ffmpeg-android.sh">build-ffmpeg-android.sh</a>：Android 版編譯 FFmpeg 用的指令稿，包括三種處理器各自的參數。</li>
+      <li><a href="ffmpeg/COPYING.LGPLv2.1">COPYING.LGPLv2.1</a>：LGPLv2.1 授權全文。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>換上你自己編譯的 FFmpeg</h2>
+    <p>iPhone：依上面的參數編譯 FFmpeg（9.1 或與它相容的版本），得到 libavcodec、libavformat、libavutil、libswresample 四個 framework，替換書窩 App 套件裡 Frameworks 資料夾中的同名檔案，再用你自己的開發者憑證重新簽署，就可以安裝到你的裝置上。</p>
+    <p>Android：用 Android 的參數編譯，得到 libavcodec.so、libavformat.so、libavutil.so、libswresample.so 四個檔案，替換書窩安裝檔（APK）裡 lib 資料夾中你手機那種處理器下的同名檔案，對齊以後用你自己的金鑰重新簽署，先解除安裝原來的書窩，再裝到手機上。</p>
+  </section>
+
+  <section>
+    <h2>Whisper（Android 版）</h2>
+    <p>Android 版用 <a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> 1.9.6 把音訊裡說的話轉成文字，辨識模型是 OpenAI 的 <a href="https://github.com/openai/whisper">Whisper</a> small。兩樣都依 MIT 授權使用，授權全文在 App 的「設定 › 開放原始碼授權」裡。whisper.cpp 的原始碼改了一點：先聽有沒有人說話，沒人說話的地方略過。</p>
+  </section>
+
+  <nav><a href="index.html#zh-Hant">技術支援</a><a href="privacy.html#zh-Hant">隱私權政策</a><a href="terms.html#zh-Hant">使用條款</a><a href="opensource.html#zh-Hant">開放原始碼授權</a></nav>
+  <p class="foot">書窩使用了 <a href="https://ffmpeg.org">FFmpeg</a> 的程式碼，依 <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">LGPLv2.1</a> 授權使用，原始碼可以<a href="opensource.html#source-zh-Hant">在這裡下載</a>。</p>
+  </div>
+
+  <!-- ===== English ===== -->
+  <div id="en" lang="en">
+  <header>
+    <img src="icon.png" alt="Bookden icon">
+    <div>
+      <h1>Open source</h1>
+      <p>Open-source software in Bookden</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>FFmpeg 9.1</h2>
+    <p>Bookden uses FFmpeg to convert videos and audio that the phone can’t play to MP4 and M4A: MKV, FLV, AVI, OGG and others on iPhone, and DTS, WMA, APE and others on Android. It uses the libraries libavcodec, libavformat, libavutil and libswresample under the <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">GNU Lesser General Public License, version 2.1 (LGPLv2.1)</a> or later.</p>
+    <p>The FFmpeg source code is unmodified, and it is built without GPL or nonfree components (without <code class="nowrap">--enable-gpl</code> or <code class="nowrap">--enable-nonfree</code>). The libraries are included in Bookden as separate dynamic libraries: frameworks on iPhone, .so files on Android. The copyright of FFmpeg belongs to its authors, not to the developer of Bookden.</p>
+  </section>
+
+  <section id="source-en">
+    <h2>Source code</h2>
+    <ul>
+      <li><a href="ffmpeg/ffmpeg-9.1.tar.xz">ffmpeg-9.1.tar.xz</a> (about 12 MB): the FFmpeg source code used in Bookden, exactly as released by the FFmpeg project.<br>SHA-256: <code>1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433</code></li>
+      <li><a href="ffmpeg/ffmpeg-9.1.tar.xz.asc">ffmpeg-9.1.tar.xz.asc</a>: the FFmpeg project’s signature, for checking the source package.</li>
+      <li><a href="ffmpeg/BUILD.txt">BUILD.txt</a>: build notes and all configure options for iPhone (in Chinese).</li>
+      <li><a href="ffmpeg/build-ffmpeg.sh">build-ffmpeg.sh</a>: the script that builds FFmpeg for iPhone, including the cross-compiling options and the steps that package the frameworks.</li>
+      <li><a href="ffmpeg/BUILD-android.txt">BUILD-android.txt</a>: build notes and configure options for Android (in Chinese).</li>
+      <li><a href="ffmpeg/build-ffmpeg-android.sh">build-ffmpeg-android.sh</a>: the script that builds FFmpeg for Android, including the options for each of the three processor types.</li>
+      <li><a href="ffmpeg/COPYING.LGPLv2.1">COPYING.LGPLv2.1</a>: the full text of the LGPLv2.1.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Using your own build of FFmpeg</h2>
+    <p>iPhone: build FFmpeg (9.1 or a compatible version) with the options above to get four frameworks: libavcodec, libavformat, libavutil and libswresample. Replace the files with the same names in the Frameworks folder of the Bookden app bundle, sign the app again with your own developer certificate, and install it on your device.</p>
+    <p>Android: build with the Android options to get libavcodec.so, libavformat.so, libavutil.so and libswresample.so. Replace the files with the same names under lib in the Bookden APK, in the folder for your phone’s processor. Align the APK, sign it with your own key, uninstall the original Bookden, and install yours.</p>
+  </section>
+
+  <section>
+    <h2>Whisper (Android)</h2>
+    <p>On Android, Bookden uses <a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> 1.9.6 to turn speech in audio files into text, with OpenAI’s <a href="https://github.com/openai/whisper">Whisper</a> small model. Both are used under the MIT License; the full text is in the app under Settings › Open-source licenses. One small change was made to whisper.cpp: it first checks whether anyone is speaking and skips the parts without speech.</p>
+  </section>
+
+  <nav><a href="index.html#en">Support</a><a href="privacy.html#en">Privacy Policy</a><a href="terms.html#en">Terms of Use</a><a href="opensource.html#en">Open source</a></nav>
+  <p class="foot">Bookden uses code of <a href="https://ffmpeg.org">FFmpeg</a> licensed under the <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">LGPLv2.1</a>. Its source can be <a href="opensource.html#source-en">downloaded here</a>.</p>
+  </div>
 </main>
 </body>
 </html>
